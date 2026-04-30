@@ -1,0 +1,8 @@
+# Nginx CSP Headers - EXTREMELY PERMISSIVE VERSION
+# Replace your current CSP headers with this in CloudPanel vhost:
+
+# Add after {{settings}} line:
+add_header Content-Security-Policy "default-src * 'unsafe-inline' 'unsafe-eval'; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; connect-src * ws: wss:; img-src * data: blob:; frame-src *; font-src * data:;" always;
+add_header Access-Control-Allow-Origin "*" always;
+add_header Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS" always;
+add_header Access-Control-Allow-Headers "Content-Type, Authorization" always;
